@@ -1455,10 +1455,11 @@ launches:
       --cache-ram 0 {model.spec_args}
   # A/B pair on ROCm 10.2.0: llama.cpp with the rdna-boosts patch set (r628) against the unpatched base
   # commit built inside the same image (dockerfiles/llamacpp/Dockerfile.rocm102-6a72ead, build it first).
-  # Same flags and env on both sides; -np 16 as in the other rx7900xtx chat512 rows.
+  # Same flags and env on both sides; -np 16 as in the other rx7900xtx chat512 rows. The halo-arena-v1
+  # matrices override this with -np 32 and the completions API, like the other llama.cpp v1 rows.
   rx7900xtx-llamacpp-rdna-r628:
     runtime: llamacpp
-    backend: ROCm/HIP
+    backend: ROCm/HIP (rdna-boosts r628)
     container: llamacpp
     image:
       ref: "ghcr.io/stew675/llama-cpp-rdna-boosts@sha256:26ec29486aa6a4e99adb7f7b0dee6245b51bf64e228cbfd055d615ac186781f2"
@@ -1477,7 +1478,7 @@ launches:
       --cache-ram 0
   rx7900xtx-llamacpp-rdna-r628-spec:
     runtime: llamacpp
-    backend: ROCm/HIP
+    backend: ROCm/HIP (rdna-boosts r628)
     container: llamacpp
     image:
       ref: "ghcr.io/stew675/llama-cpp-rdna-boosts@sha256:26ec29486aa6a4e99adb7f7b0dee6245b51bf64e228cbfd055d615ac186781f2"
@@ -1496,7 +1497,7 @@ launches:
       --cache-ram 0 {model.spec_args}
   rx7900xtx-llamacpp-6a72ead-rocm102:
     runtime: llamacpp
-    backend: ROCm/HIP
+    backend: ROCm/HIP (unpatched 6a72ead81)
     container: llamacpp
     image:
       ref: "localhost/llamacpp-rocm102:6a72ead81"
@@ -1516,7 +1517,7 @@ launches:
       --cache-ram 0
   rx7900xtx-llamacpp-6a72ead-rocm102-spec:
     runtime: llamacpp
-    backend: ROCm/HIP
+    backend: ROCm/HIP (unpatched 6a72ead81)
     container: llamacpp
     image:
       ref: "localhost/llamacpp-rocm102:6a72ead81"
