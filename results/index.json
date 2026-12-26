@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T00:24:37.889598+00:00",
+  "generated_at": "2026-12-26T02:03:24.928703+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "2d62dd9b64b040ad1d80e9ba0a2c9f9a28cc5da5",
-  "short_commit": "2d62dd9",
+  "commit": "a34d18c48c328fa721d2079947d107a8b24159cd",
+  "short_commit": "a34d18c",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
