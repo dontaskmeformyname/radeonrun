@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-11T07:06:57.589653+00:00",
+  "generated_at": "2026-12-26T00:24:37.889598+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "834550d849e9574ca5c5e240b65c4a881e814692",
-  "short_commit": "834550d",
+  "commit": "2d62dd9b64b040ad1d80e9ba0a2c9f9a28cc5da5",
+  "short_commit": "2d62dd9",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -556,6 +556,11 @@
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700.json"
+    ],
+    "rx7900xtx": [
+      "qwen3.8-27b-ista-iq3-s-llamacpp-chat512-rx7900xtx.json",
+      "qwen3.8-27b-ista-iq3-s-llamacpp-rx7900xtx.json",
+      "qwen3.8-27b-ista-iq3-s-mtp-llamacpp-chat512-rx7900xtx.json"
     ]
   }
 }

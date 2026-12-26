@@ -1,0 +1,201 @@
+{
+  "profile": "halo-arena-v1",
+  "framework": "llama-benchy",
+  "methodology": {
+    "version": 2,
+    "prompt_policy": "server-tokenized-distinct-prefix",
+    "timing_window": "completion-requests-only",
+    "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 36.57,
+      "decode_toks_per_s_per_req": 45.41,
+      "prefill_toks_per_s": 804.25,
+      "prompt_tokens": 588,
+      "prompt_tokens_min": 588,
+      "prompt_tokens_max": 588,
+      "ttft_ms": 658.64,
+      "tpot_ms": 22.02,
+      "requests_ok": 1,
+      "requests_total": 1,
+      "depth": 0,
+      "concurrency": 1,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 76.43,
+      "decode_toks_per_s_per_req": 31.13,
+      "prefill_toks_per_s": 198.71,
+      "prompt_tokens": 588.75,
+      "prompt_tokens_min": 587,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 2610.54,
+      "tpot_ms": 32.13,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "depth": 0,
+      "concurrency": 4,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 91.13,
+      "decode_toks_per_s_per_req": 9.88,
+      "prefill_toks_per_s": 60.75,
+      "prompt_tokens": 587.88,
+      "prompt_tokens_min": 583,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 9247.27,
+      "tpot_ms": 103.53,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "depth": 0,
+      "concurrency": 16,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 113.59,
+      "decode_toks_per_s_per_req": 6.62,
+      "prefill_toks_per_s": 39.91,
+      "prompt_tokens": 587.53,
+      "prompt_tokens_min": 584,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 15309.64,
+      "tpot_ms": 161.32,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "depth": 0,
+      "concurrency": 32,
+      "pp": 512,
+      "tg": 128
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen3.8-27B",
+    "model": "/models/Qwen3.8-27B-ISTA/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-27B-ISTA/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen3.8-27b-ista-iq3-s-llamacpp-rx7900xtx",
+      "model": "models/catalog.yaml#models.qwen3.8-27b-ista-iq3-s-mtp-llamacpp",
+      "launch": "launches/catalog.yaml#launches.rx7900xtx-llamacpp-hip",
+      "device": "devices/rx7900xtx.yaml",
+      "benchmark": "benchmarking/halo-arena-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "rx7900xtx",
+      "result_key": "rx7900xtx",
+      "image_device": "rx7900xtx",
+      "label": "Radeon RX 7900 XTX",
+      "gpu": "Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "runner_labels": [
+        "self-hosted",
+        "gfx1100"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 1
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen3.8-27B-ISTA/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+      "source": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "quantization": "IQ3_S",
+      "id": "qwen3.8-27b-ista-iq3-s-mtp-llamacpp",
+      "name": "Qwen3.8-27B",
+      "description": "llama.cpp HIP serving Qwen3.8-27B ISTA-DASLab GSQ-RCO IQ3_S on one Radeon RX 7900 XTX, no speculative decoding"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 1,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCR_VISIBLE_DEVICES": "0",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+        "HSA_NO_SCRATCH_RECLAIM": "1",
+        "HIP_FORCE_DEV_KERNARG": "1"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-27B-ISTA/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+      "id": "rx7900xtx-llamacpp-hip",
+      "image_tag": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen3.8-27b-ista-iq3-s-llamacpp-rx7900xtx",
+        "model": "models/catalog.yaml#models.qwen3.8-27b-ista-iq3-s-mtp-llamacpp",
+        "launch": "launches/catalog.yaml#launches.rx7900xtx-llamacpp-hip",
+        "device": "devices/rx7900xtx.yaml",
+        "benchmark": "benchmarking/halo-arena-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+      "image_resolved": "ghcr.io/inferstation/llama-rocm-w7900@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+      "image_digest": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+      "image_id": "710ab4cae53cfd11cdbe6fe691310815eb806214c4a2455696a2769edaf9c96f",
+      "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
+    },
+    "benchmark_spec": {
+      "framework": "llama-benchy",
+      "metadata": {
+        "name": "halo-arena-v1",
+        "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          128
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "prefix_caching": true,
+        "warmup": 1,
+        "runs": 3
+      },
+      "id": "halo-arena-v1",
+      "file": "benchmarking/halo-arena-v1.yaml"
+    },
+    "image": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+    "image_requested": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+    "image_tag": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+    "image_resolved": "ghcr.io/inferstation/llama-rocm-w7900@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+    "image_digest": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+    "image_id": "710ab4cae53cfd11cdbe6fe691310815eb806214c4a2455696a2769edaf9c96f",
+    "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
+  },
+  "generated_at": "2026-12-26T00:06:14Z"
+}

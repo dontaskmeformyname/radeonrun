@@ -9,6 +9,7 @@ framework; the target GPU is selected by a device profile in [`devices/`](device
 |---|---|---|
 | `halo` — Strix Halo (Radeon 8060S iGPU, RDNA 3.5) | `gfx1151` | ✅ verified |
 | `w7900` — Radeon PRO W7900 (RDNA3) | `gfx1100` | ⚠️ placeholder, unverified |
+| `rx7900xtx` — Radeon RX 7900 XTX (RDNA3, 24 GB) | `gfx1100` | 🔶 llama.cpp runner, measured (see `results/rx7900xtx/`) |
 | `r9700` — Radeon AI PRO R9700 (RDNA4) | `gfx1201` | ✅ runner + pinned vLLM/llama.cpp launches |
 
 RadeonRun-maintained images default to

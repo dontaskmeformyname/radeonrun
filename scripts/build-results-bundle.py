@@ -33,8 +33,8 @@ from radeonrun_config import (  # noqa: E402
 )
 
 RESULTS = ROOT / "results"
-DEVICES = ("strix", "w7900", "r9700")
-RESULT_TO_DEVICE = {"strix": "halo", "w7900": "w7900", "r9700": "r9700"}
+DEVICES = ("strix", "w7900", "r9700", "rx7900xtx")
+RESULT_TO_DEVICE = {"strix": "halo", "w7900": "w7900", "r9700": "r9700", "rx7900xtx": "rx7900xtx"}
 
 def git(*args: str) -> str:
     try:

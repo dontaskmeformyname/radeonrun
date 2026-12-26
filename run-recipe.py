@@ -47,7 +47,7 @@ MODEL_CONTEXTS = Path(__file__).resolve().parent / "benchmarking" / "model-conte
 # id for byte-reproducible pins, or the `latest` moving tag for convenience).
 # Device id -> GPU arch. The device id is also the image-name prefix
 # (halo = Strix Halo / Radeon 8060S / gfx1151).
-DEVICE_GFX = {"halo": "gfx1151", "w7900": "gfx1100", "r9700": "gfx1201"}
+DEVICE_GFX = {"halo": "gfx1151", "w7900": "gfx1100", "r9700": "gfx1201", "rx7900xtx": "gfx1100"}
 # Container names seen in recipes (logical or legacy) -> logical engine.
 _ENGINE_ALIASES = {
     "halo-vllm-opt": "vllm",

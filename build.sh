@@ -12,11 +12,12 @@ set -euo pipefail
 #   ./build.sh --framework vllm-main --device halo      # gfx1151 vLLM (upstream main)
 #   ./build.sh --framework llamacpp  --device halo      # gfx1151 llama.cpp (HIP)
 #   ./build.sh -f llamacpp -d w7900                      # gfx1100 llama.cpp
+#   ./build.sh -f llamacpp -d rx7900xtx                  # gfx1100 llama.cpp (RX 7900 XTX)
 #   ./build.sh -f vllm -d halo -t myrepo/vllm:test       # custom image tag
 #   ./build.sh -f llamacpp -d halo --push                # build, then push to ghcr
 #
 # Frameworks: vllm | vllm-main | llamacpp
-# Devices:    halo (gfx1151) | w7900 (gfx1100) | r9700 (gfx1201)
+# Devices:    halo (gfx1151) | w7900 (gfx1100) | rx7900xtx (gfx1100) | r9700 (gfx1201)
 #
 # Image name puts the device first; the tag carries the upstream build commit
 # (byte-reproducible), and `:latest` is also tagged for convenience:
