@@ -5,7 +5,7 @@ image_device: rx7900xtx
 label: Radeon RX 7900 XTX
 gpu: Radeon RX 7900 XTX
 arch: gfx1100
-runner_labels: [self-hosted, gfx1100]
+runner_labels: [self-hosted, rx7900xtx]
 topology:
   kind: single-node
   default_gpu_count: 1
