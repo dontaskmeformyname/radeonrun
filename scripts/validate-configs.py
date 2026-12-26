@@ -21,7 +21,7 @@ from radeonrun_config import (  # noqa: E402
     resolve_image,
 )
 
-DEVICES = {"halo": "strix", "w7900": "w7900", "r9700": "r9700"}
+DEVICES = {"halo": "strix", "w7900": "w7900", "r9700": "r9700", "rx7900xtx": "rx7900xtx"}
 REQUIRED_AXES = ("device", "model", "launch", "benchmark")
 
 

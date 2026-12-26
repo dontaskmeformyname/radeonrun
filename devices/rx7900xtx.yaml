@@ -1,0 +1,12 @@
+spec_version: "1"
+id: rx7900xtx
+result_key: rx7900xtx
+image_device: rx7900xtx
+label: Radeon RX 7900 XTX
+gpu: Radeon RX 7900 XTX
+arch: gfx1100
+runner_labels: [self-hosted, gfx1100]
+topology:
+  kind: single-node
+  default_gpu_count: 1
+  runner_capacity: 1
